@@ -1,12 +1,20 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('angular-demo');
+  // count = 0;
+  count = signal(0);
+
+  increment() {
+    // this.count++;
+    this.count.update((value) => value + 1);
+  }
+
+  decrement() {
+    // this.count--;
+    this.count.update((value) => value - 1);
+  }
 }
