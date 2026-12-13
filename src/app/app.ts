@@ -1,20 +1,12 @@
 import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
 @Component({
+  imports: [FormsModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  // count = 0;
-  count = signal(0);
-
-  increment() {
-    // this.count++;
-    this.count.update((value) => value + 1);
-  }
-
-  decrement() {
-    // this.count--;
-    this.count.update((value) => value - 1);
-  }
+  userName = 'anwar';
 }

@@ -1,6 +1,8 @@
 <h1>Hello, World!</h1>
 
-<h2>COUNT: {{ count() }}</h2>
+<div>
+  <label for="username">Your username:</label>
+  <input [(ngModel)]="userName" />
 
-<button (click)="increment()">Increment</button>
-<button (click)="decrement()">Decrement</button>
+  <p>Hello, {{ userName }}!</p>
+</div>
