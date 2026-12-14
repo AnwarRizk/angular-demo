@@ -10,3 +10,7 @@ h1 {
 .highlighted {
   background-color: aquamarine;
 }
+
+a {
+  margin-right: 10px;
+}

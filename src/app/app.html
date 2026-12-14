@@ -1,22 +1,5 @@
-<h1
-  [ngClass]="{
-    active: user.isLoggedIn,
-    highlighted: isHighlighted(),
-  }"
->
-  Hello, World!
-</h1>
-
-<div>
-  @if (user.isLoggedIn) {
-    <div>
-      <p>Welcome back!, {{ user.name }}</p>
-      <button (click)="logout()">Logout</button>
-    </div>
-  } @else {
-    <p>Please log in, {{ user.name }}</p>
-    <button (click)="login()">Login</button>
-  }
-</div>
-
-<app-profile></app-profile>
+<nav>
+  <a routerLink="/">Home</a>
+  <a routerLink="/about">About</a>
+</nav>
+<router-outlet></router-outlet>
