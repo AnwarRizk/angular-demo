@@ -1,6 +1,6 @@
 <h1
   [ngClass]="{
-    active: isLoggedIn(),
+    active: user.isLoggedIn,
     highlighted: isHighlighted(),
   }"
 >
@@ -8,25 +8,15 @@
 </h1>
 
 <div>
-  @if (isLoggedIn()) {
+  @if (user.isLoggedIn) {
     <div>
-      <p>Welcome back, {{ userName }}!</p>
+      <p>Welcome back!, {{ user.name }}</p>
       <button (click)="logout()">Logout</button>
     </div>
   } @else {
-    <p>Please log in, {{ userName }}!</p>
+    <p>Please log in, {{ user.name }}</p>
     <button (click)="login()">Login</button>
   }
 </div>
 
-<div>
-  <label for="username">Your username:</label>
-  <input [(ngModel)]="userName" />
-
-  <p>Hello, {{ userName }}!</p>
-</div>
-
-<!-- User Cards (loop through users array) -->
-@for (user of users; track user.email) {
-  <app-user-card [name]="user.name" [age]="user.age" [email]="user.email"></app-user-card>
-}
+<app-profile></app-profile>

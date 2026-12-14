@@ -1,17 +1,18 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { UserCard } from './user-card/user-card';
 import { NgClass } from '@angular/common';
+import { UserService } from './services/user';
+import { Profile } from './profile/profile';
 
 @Component({
-  imports: [FormsModule, UserCard, NgClass],
+  imports: [FormsModule, NgClass, Profile],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  userName = 'Guest';
-  isLoggedIn = signal(true);
+  constructor(private userService: UserService) {}
+
   isHighlighted = signal(false);
 
   users = [
@@ -21,15 +22,17 @@ export class App {
     { name: 'Alice', age: 28, email: 'alice@example.com' },
   ];
 
+  get user() {
+    return this.userService.getUser();
+  }
+
   login() {
-    this.isLoggedIn.set(true);
+    this.userService.login('John', 'john@email.com');
     this.isHighlighted.set(true);
-    this.userName = 'John Doe';
   }
 
   logout() {
-    this.isLoggedIn.set(false);
+    this.userService.logout();
     this.isHighlighted.set(false);
-    this.userName = 'Guest';
   }
 }
