@@ -1,3 +1,12 @@
 h1 {
   color: orange;
 }
+
+.active {
+  font-weight: bold;
+  color: black;
+}
+
+.highlighted {
+  background-color: aquamarine;
+}

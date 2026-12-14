@@ -1,4 +1,23 @@
-<h1>Hello, World!</h1>
+<h1
+  [ngClass]="{
+    active: isLoggedIn(),
+    highlighted: isHighlighted(),
+  }"
+>
+  Hello, World!
+</h1>
+
+<div>
+  @if (isLoggedIn()) {
+    <div>
+      <p>Welcome back, {{ userName }}!</p>
+      <button (click)="logout()">Logout</button>
+    </div>
+  } @else {
+    <p>Please log in, {{ userName }}!</p>
+    <button (click)="login()">Login</button>
+  }
+</div>
 
 <div>
   <label for="username">Your username:</label>
@@ -6,3 +25,8 @@
 
   <p>Hello, {{ userName }}!</p>
 </div>
+
+<!-- User Cards (loop through users array) -->
+@for (user of users; track user.email) {
+  <app-user-card [name]="user.name" [age]="user.age" [email]="user.email"></app-user-card>
+}
